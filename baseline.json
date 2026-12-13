@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "thresholds": {
+    "cost_increase_pct": 20,
+    "p99_latency_increase_pct": 30,
+    "p99_latency_mad_multiplier": 1.0,
+    "max_added_tool_retries": 0,
+    "max_added_failed_runs": 0
+  },
+  "pricing_per_1m_tokens": {
+    "default": {
+      "input": 1.0,
+      "output": 3.0
+    }
+  },
+  "runs": [
+    {
+      "model": "example-model",
+      "input_tokens": 1000,
+      "output_tokens": 200,
+      "tool_calls": [{"name": "search", "attempt": 1}],
+      "duration_ms": 800,
+      "status": "ok"
+    },
+    {
+      "model": "example-model",
+      "input_tokens": 1100,
+      "output_tokens": 250,
+      "tool_calls": [{"name": "search", "attempt": 1}],
+      "duration_ms": 1000,
+      "status": "ok"
+    },
+    {
+      "model": "example-model",
+      "input_tokens": 900,
+      "output_tokens": 180,
+      "tool_calls": [],
+      "duration_ms": 900,
+      "status": "ok"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-ci-gate"
+version = "0.1.0"
+description = "CI regression checks for agent and LLM traces"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/bkrajeshbk1996/agent-ci-regression-gate"
+Repository = "https://github.com/bkrajeshbk1996/agent-ci-regression-gate"
+Issues = "https://github.com/bkrajeshbk1996/agent-ci-regression-gate/issues"
+Changelog = "https://github.com/bkrajeshbk1996/agent-ci-regression-gate/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+agent-ci-gate = "agent_ci_gate.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
